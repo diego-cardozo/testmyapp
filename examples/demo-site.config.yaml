@@ -1,0 +1,15 @@
+# Offline demo: start the site in another terminal with `npm run demo-site`, then
+#   npx tsx src/cli.ts generate -c examples/demo-site.config.yaml
+app:
+  name: demo-site
+  baseUrl: http://localhost:4173
+  auth:
+    type: form
+    loginUrl: /login
+    username: demo
+    password: demo-pass
+crawl:
+  maxDepth: 3
+  maxPages: 20
+llm:
+  provider: none

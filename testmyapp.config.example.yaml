@@ -1,0 +1,46 @@
+# testmyapp — example configuration.
+# It points at a public demo shop, so `npm run generate` works with no setup.
+# Copy it (`npm run init`), then change it to your own app.
+#
+# ${VAR} reads an environment variable (from .env or your shell); ${VAR:-fallback} gives a default.
+# Never put real secrets in this file: use ${...} and keep them in .env.
+
+app:
+  name: saucedemo                  # folder name under ./generated/
+  baseUrl: https://www.saucedemo.com
+  testIdAttribute: data-test       # this site uses data-test; most apps use data-testid
+  auth:
+    type: form                     # none | form
+    loginUrl: /
+    username: standard_user        # public demo credentials; use ${APP_USER} for a real app
+    password: secret_sauce         # use ${APP_PASS} for a real app
+    # usernameSelector: '#user-name'   # optional: detected automatically when omitted
+    # passwordSelector: '#password'
+    # submitSelector: '#login-button'
+
+crawl:
+  maxDepth: 2          # 0 = only the start page
+  maxPages: 15
+  maxPerPattern: 2     # /product/1, /product/2, ... count as one pattern
+  # exclude:           # replaces the defaults (logout, delete, payment, ...). `re:` prefix = regex
+  #   - logout
+  #   - re:^/admin
+  screenshots: true
+
+browser:
+  headless: true
+  # channel: msedge    # use an installed Edge/Chrome instead of downloading Chromium
+  # executablePath: ''
+
+# Reserved for later phases (parsed, not used yet):
+# apis:
+#   openapi: https://staging.example.com/api/openapi.json
+#   token: ${API_TOKEN}
+
+llm:
+  provider: none       # none | anthropic  (needs ANTHROPIC_API_KEY)
+  model: claude-sonnet-5-5
+  cache: true
+
+# output:
+#   dir: ./generated/saucedemo
