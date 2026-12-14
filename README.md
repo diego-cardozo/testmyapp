@@ -23,7 +23,7 @@ config (YAML) → login → crawler → site-map.json → Page Objects + smoke t
 Requires Node.js 20+.
 
 ```bash
-git clone [https://github.com/diego-cardozo/testmyapp/](https://github.com/diego-cardozo/testmyapp) && cd testmyapp
+git clone https://github.com/diego-cardozo/testmyapp/ && cd testmyapp
 npm install
 npx playwright install chromium
 
